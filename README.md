@@ -1,6 +1,6 @@
-# See your computer and the coding sessions that need you
+# Scheme
 
-Open Now to see this computer’s temperature and CPU load. Each orbiting body is a session. Follow the flare to the question waiting in **Garden ledger**. Then carry that session from a laptop to a phone and find the same **last-tray** result. [Try the fictional sample](https://buffbeefalo.github.io/scheme/sample/index.html) · [Watch the laptop-to-phone walk](docs/public-media/handoff.webm) · [Install from ZIP](#first-installation-from-a-zip)
+**Your machine, within reach.** A self-hosted dashboard and browser terminal for Claude Code, Codex and local models.
 
 [![Tests](https://github.com/buffbeefalo/scheme/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/buffbeefalo/scheme/actions/workflows/tests.yml) [![Latest release](docs/badges/release.svg)](https://github.com/buffbeefalo/scheme/releases/latest) [![MIT licence](docs/badges/licence.svg)](LICENSE)
 
@@ -9,15 +9,24 @@ Open Now to see this computer’s temperature and CPU load. Each orbiting body i
   <img src="site/front/media/scheme-still.png" width="1152" alt="This computer is at 54 °C and 36% CPU. Garden ledger is waiting on its orbit.">
 </picture></a>
 
-Your working computer runs Scheme, the terminal and any tools you install. Keep it awake. A viewer supplies a browser, screen and keyboard. A second device also needs a private route to the host. **Anyone who can operate the terminal has your host account’s access to files and commands.** [Earlier first Shell and second-browser trial](docs/public-media/evidence.md#first-shell) · [Tool requirements, v1.1.1 host guide](INSTALL-HOST.md#6-add-an-ai-tool-optional) · [Private access](SECURITY.md#who-can-use-the-terminal)
+Scheme runs on your own Linux computer and opens in any browser. One page shows the computer's temperature, CPU and memory, every coding session that is running, and the one waiting for your answer. Open a real shell, Claude Code, Codex or a local model in the same browser, then pick that session up again from a laptop or a phone.
 
-[Open the Now still](site/front/media/scheme-still.png) · [See the laptop step](docs/public-media/desktop.png)
+- **Watch your machine.** Temperature, CPU, memory and your sessions on one page, with the session that needs you first.
+- **Code from any browser.** Each terminal lives in tmux on the host, so it keeps running when you close the tab, restart Scheme or switch devices.
+- **Keep it private.** By default Scheme listens on 127.0.0.1 only. Reach it from another device over SSH or your own private network. Scheme itself needs no account or cloud service.
 
-![The emulated phone has reopened Garden ledger and shows the same last-tray result.](docs/public-media/phone.png)
+**[Try the sample in your browser](https://buffbeefalo.github.io/scheme/sample/index.html)** · [Install from ZIP](#first-installation-from-a-zip) · [Ask a question](https://github.com/buffbeefalo/scheme/discussions/categories/q-a) · [Report a problem](https://github.com/buffbeefalo/scheme/issues/new/choose)
 
-*The pictures and recording show one scripted sample in Chromium. The real Shell check below sent two pieces of text to a host process and waited for the joined result.* [Capture conditions](docs/public-media/evidence.md#sample-camera) · [Transcript](docs/public-media/transcript.md) · [English captions](docs/public-media/handoff.vtt)
+**Anyone who can operate the terminal has your host account's access to files and commands.** [Who can use the terminal](SECURITY.md#who-can-use-the-terminal) · [Tool requirements](INSTALL-HOST.md#6-add-an-ai-tool-optional)
+
+<details>
+<summary>How the pictures were made</summary>
+
+The pictures and recording show one scripted, fictional sample in Chromium: a laptop answers **Garden ledger**, then a phone reopens the same session and finds the same **last-tray** result. [Laptop step](docs/public-media/desktop.png) · [Phone step](docs/public-media/phone.png) · [Recording](docs/public-media/handoff.webm) · [Transcript](docs/public-media/transcript.md) · [English captions](docs/public-media/handoff.vtt) · [Capture conditions](docs/public-media/evidence.md#sample-camera) · [Earlier first Shell and second-browser trial](docs/public-media/evidence.md#first-shell)
 
 From the extracted ZIP, open [the front page](site/front/index.html) on your computer and choose **Try the sample**. The same fictional exercise works from disk. [Sample entry and file list](site/sample/files.json)
+
+</details>
 
 ## Open a real Shell
 
@@ -65,7 +74,3 @@ A plain **Shell** can run the test offline. **Claude Code** or **Codex** needs i
 If SSH and tmux already give you the terminal you want, start there. For phone clients, provider apps and browser alternatives, compare the job, setup and account requirements. [Comparison and FAQ](COMPARE-FAQ.md) · [Report the first failed step](COMPARE-FAQ.md#report-the-first-failed-step) · [Changes](CHANGELOG.md)
 
 [Licenses for the bundled terminal and add-ons](THIRD-PARTY-NOTICES.md)
-
-## Earlier films
-
-The **88-second introduction**, **4:25 capabilities tour** and **8:24 setup film** show the earlier release. Its v1.1.0 manifest identifies the original MP4s. Local archived copies matched the recorded hashes. Captions and transcripts are in the source ZIP. Hosted playback and anonymous download have not been checked. [Film provenance and reading links](docs/public-media/evidence.md#earlier-films)

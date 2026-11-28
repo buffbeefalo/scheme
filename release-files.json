@@ -397,7 +397,7 @@
     },
     "site/front/social-preview.png": {
       "format": "png",
-      "sha256": "9ff66043325b77e843ed5da197a7f6e1ca76f38bf11287329846569b67f0068c",
+      "sha256": "6ad995f2a97bca38a12c3b852e28531553f177a4871db5e9f5ecdfff7cbe9a9c",
       "notice": "LICENSE"
     },
     "site/sample/next/ui/fonts/IBMPlexMono-Regular.woff2": {
@@ -1205,7 +1205,7 @@
     {
       "path": "site/front/index.html",
       "mode": "644",
-      "sha256": "1dbbc65b6f349050a4b0d95ea3d09b7d5c479c91b6ac8116564b1e221d60f17f"
+      "sha256": "0b6b28807de9193e71ae777be9af194418da982a8b666b725c2a13d8eae95962"
     },
     {
       "path": "site/front/media/limb.webp",
@@ -1240,7 +1240,7 @@
     {
       "path": "site/front/social-preview.png",
       "mode": "644",
-      "sha256": "9ff66043325b77e843ed5da197a7f6e1ca76f38bf11287329846569b67f0068c"
+      "sha256": "6ad995f2a97bca38a12c3b852e28531553f177a4871db5e9f5ecdfff7cbe9a9c"
     },
     {
       "path": "site/icon.svg",

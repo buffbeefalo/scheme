@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-nHJ4GGmkYMQDFKr4T1m1r5NdEVR2+WThOvCAk6z41p8='; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Now · Scheme interactive sample</title>
+  <link rel="icon" href="./next/ui/house.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./next/ui/tokens.css">
+  <link rel="stylesheet" href="./next/ui/components.css">
+  <link rel="stylesheet" href="./next/views/terminal/page.css">
+  <link rel="stylesheet" href="./next/public.css">
+  <style>
+    body { min-height: 100vh; background: var(--page); color: var(--ink); }
+    [hidden] { display:none !important; }
+    header .sample-bar { max-width:85rem; justify-content:space-between; padding-inline:clamp(1.2rem,6vw,6rem); }
+    .sample-brand { display:flex; align-items:center; gap:.65rem; }
+    .sample-brand img { width:28px; }
+    .sample-bar nav { display:flex; align-items:center; gap:1.25rem; }
+    .sample-bar a,.sample-next { color:inherit; }
+    .sample-bar span { color:var(--secondary); }
+    .sample-next { margin:0 clamp(1.2rem,6vw,6rem) 1rem; }
+    @media(max-width:650px) { .sample-bar nav { gap:.5rem; } .sample-brand span { font-size:.8rem; } }
+    .sample-bar, main { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 5rem); }
+    body > header { position: sticky; inset-block-start: 0; z-index: 5; border-bottom: 1px solid var(--rule); background: var(--page); }
+    .sample-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; padding-block: .75rem; }
+    .sample-bar strong { font: 1.5rem var(--serif); }
+    main { margin-block: 2rem; }
+    [data-device-name] { margin: 1rem 0 .35rem; font: 1.15rem var(--sans); }
+    [data-instruction] { font-size: 1.1rem; margin-bottom: 1rem; }
+    .device { border: 1px solid var(--edge); border-radius: var(--corner); background: var(--surface); overflow: hidden; }
+    .device[data-device="phone"] { max-width: 24rem; }
+    .device:has(> [data-screen][hidden]) { display: none; }
+    [data-screen] { padding: 1rem; }
+    [data-controls] { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+    details { margin-block: 1.25rem; }
+    summary { cursor: pointer; min-height: 44px; align-content: center; }
+    li { margin-block: .5rem; }
+    [role="status"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    [data-screen] samp { display: block; padding-block: .5rem; font: 1.15rem var(--mono); }
+  </style>
+  <script type="module" src="./fixture-adapter.js"></script>
+</head>
+<body>
+  <header><div class="sample-bar"><div class="sample-brand"><strong>Scheme</strong><span>Fictional sample</span></div>
+    <nav aria-label="Sample"><a href="#sample-now">Now</a><a href="#sample-exercise">Carry a session to your phone</a></nav></div></header>
+  <section id="sample-now" aria-label="Now"></section>
+  <a class="sample-next" href="#sample-exercise">Follow Garden ledger from laptop to phone</a>
+  <main id="sample-exercise">
+    <h1>Carry a session to your phone</h1>
+    <h2 data-device-name>Garden ledger</h2>
+    <p data-instruction>Follow one fictional session from a laptop to a phone.</p>
+    <div class="device"><div data-screen hidden></div></div>
+    <div data-controls hidden></div>
+    <p role="status" aria-atomic="true"></p>
+    <p data-fallback>The text version below works on its own.</p>
+    <details><summary>Read the three steps</summary>
+      <ol>
+        <li>On the laptop, run the preset check in <strong>Garden ledger</strong>. Its fictional output is <samp>last-tray</samp>.</li>
+        <li>Leave the laptop screen. The result stays with that session.</li>
+        <li>Open the simulated phone and choose <strong>Garden ledger</strong>. You’ll see the same <samp>last-tray</samp> marker. Replay starts again on the laptop.</li>
+      </ol>
+    </details>
+  </main>
+</body>
+</html>

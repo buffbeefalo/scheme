@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+'use strict';
+const os = require('node:os');
+const { spawnSync } = require('node:child_process');
+const { readCapabilities, observeNetwork, connectInfo, executable } = require('../lib/public-first-run');
+
+function userService() {
+  if (!executable('systemctl')) return 'No user service manager was found.';
+  try {
+    const result = spawnSync('systemctl',['--user','show','scheme.service','-p','LoadState','-p','ActiveState'],
+      {encoding:'utf8',timeout:1800,stdio:['ignore','pipe','pipe']});
+    const text = result.stdout || '';
+    if (/^LoadState=not-found$/m.test(text)) return 'The Scheme user service is not installed.';
+    const state = /^ActiveState=(\w+)$/m.exec(text)?.[1];
+    if (result.status === 0 && /^LoadState=loaded$/m.test(text) && state) return 'Scheme user service: '+state+'.';
+  } catch {}
+  return 'The Scheme user service could not be verified.';
+}
+async function main() {
+  const network = await observeNetwork();
+  const caps = await readCapabilities({exposure:network.exposure});
+  const port = Number(process.env.SYSMON_PORT || 3000);
+  const connect = connectInfo({...network,boundPort:port});
+  console.log('Scheme doctor — '+os.type()+' '+os.release()+' '+os.arch()+' / Node '+process.versions.node);
+  const labels = {shell:'Shell',claude:'Claude Code',codex:'Codex',local:'Local model'};
+  for (const name of Object.keys(labels)) {
+    const r = caps.runtimes[name];
+    console.log(labels[name]+': '+(r.available ? 'Available to open.' : r.reason));
+  }
+  console.log('Available memory: '+(caps.memory.availableBytes === null ? 'could not be checked' :
+    Math.floor(caps.memory.availableBytes / 1048576)+' MiB')+'. Shell reserve: '+(caps.runtimes.shell.reserveMiB ?? 'unknown')+' MiB.');
+  console.log('Sessions: '+(caps.liveCount ?? 'unknown')+' / '+(caps.max ?? 'unknown')+'.');
+  console.log('Private connection: '+connect.routeMessage+(connect.configuredUrl ? ' '+connect.configuredUrl : ''));
+  if (!connect.configuredUrl && connect.setup) console.log('Private route setup: '+connect.setup);
+  console.log(userService());
+  if (caps.runtimes.shell.available) console.log('Ready to open a Shell.');
+  else { console.log('Shell held: '+caps.runtimes.shell.reason); process.exitCode = 1; }
+}
+main().catch(() => { console.error('Host checks could not be completed.'); process.exitCode = 1; });

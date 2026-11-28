@@ -1,0 +1,23 @@
+name: Suggest a change
+description: Describe something you want to do with Scheme.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Describe the job and what gets in the way. Use made-up names for machines and sessions.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What change would help?
+      description: What would you expect to see or be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you do this today?
+      description: Optional. A workaround can help explain what is missing.

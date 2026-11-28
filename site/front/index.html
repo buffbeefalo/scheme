@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <title>Scheme · Self-hosted machine dashboard and browser terminal</title>
+  <meta name="description" content="Watch a Linux host and use Claude Code, Codex or a local model from a browser. See the temperature, load and waiting sessions in a fictional sample, then open a shell on your own machine.">
+  <link rel="canonical" href="https://buffbeefalo.github.io/scheme/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scheme">
+  <meta property="og:title" content="Scheme · Your machine, within reach">
+  <meta property="og:description" content="A self-hosted machine dashboard and browser terminal for Claude Code, Codex and local models. Try the interactive sample.">
+  <meta property="og:url" content="https://buffbeefalo.github.io/scheme/">
+  <meta property="og:image" content="https://buffbeefalo.github.io/scheme/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Scheme Now shows this computer’s sun and a waiting Garden ledger session.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scheme · Your machine, within reach">
+  <meta name="twitter:description" content="Watch your Linux machine and carry the same terminal from one browser to another.">
+  <meta name="twitter:image" content="https://buffbeefalo.github.io/scheme/social-preview.png">
+  <meta name="twitter:image:alt" content="Scheme Now shows this computer’s sun and a waiting Garden ledger session.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="front.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scheme","url":"https://buffbeefalo.github.io/scheme/","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","description":"Self-hosted machine dashboard and browser terminal for a plain shell, Claude Code, Codex or a local model.","sameAs":"https://github.com/buffbeefalo/scheme","license":"https://github.com/buffbeefalo/scheme/blob/main/LICENSE","image":"https://buffbeefalo.github.io/scheme/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script defer src="front.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-line">
+      <a class="brand" href="#main"><img src="favicon.svg" width="38" height="38" alt="">Scheme</a>
+      <nav aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="https://github.com/buffbeefalo/scheme">GitHub</a>
+        <button type="button" id="theme" hidden aria-label="Switch theme" title="Switch theme"><span aria-hidden="true">◐</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="sky" aria-labelledby="headline">
+      <div class="wrap hero">
+        <div class="intro">
+          <h1 id="headline">Your machine,<br>within reach.</h1>
+          <p>See how hot your computer is, what it’s running and which session needs your answer. Open a shell, Claude Code, Codex or a local model from your browser.</p>
+          <div class="actions">
+            <a class="primary" data-sample href="sample-offline.html">Try the sample</a>
+            <a class="text-link" href="#install">Install from ZIP</a>
+          </div>
+        </div>
+        <figure class="preview">
+          <img id="film" src="media/scheme-still.png" width="1152" height="720" alt="Now shows one fictional computer at 54 °C and 36% CPU, with Garden ledger waiting on its orbit.">
+          <figcaption><span>Now <span class="caption-detail">/ Fictional computer and sessions</span></span>
+            <button type="button" id="motion" hidden>Play preview</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap features">
+      <section aria-labelledby="machines">
+        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 52 30"><path d="M1 24h9l5-12 6 15 8-23 6 14h16"/></svg></div>
+        <h2 id="machines">Watch your machines</h2>
+        <p>Check CPU use and available memory on the host running Scheme. A supported GPU adds its own reading. A missed check shows when Scheme last saw the machine.</p>
+      </section>
+      <section aria-labelledby="terminal">
+        <div class="glyph" aria-hidden="true"><svg viewBox="0 0 52 30"><path d="m4 5 10 10L4 25m19-1h18"/></svg></div>
+        <h2 id="terminal">Code from any browser</h2>
+        <p>Start a shell on your host. Close the tab, open a browser on another privately connected device, and pick up the same session with its output still there.</p>
+      </section>
+    </div>
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="wrap install-grid">
+        <div><h2 id="install-title">Install from a ZIP</h2>
+          <p>Start on a Linux host with Node.js 22 or later, tmux 3.x, the <code>script</code> command and a shell. A plain Shell works without an AI account.</p>
+          <a class="text-link" href="https://github.com/buffbeefalo/scheme/blob/main/INSTALL-HOST.md">Read the host guide</a>
+        </div>
+        <ol>
+          <li><strong>Get the release.</strong> Download the ZIP and compare its SHA-256 with the release checksum. Extract it and open a terminal in the folder containing <code>bin</code>. <a href="https://github.com/buffbeefalo/scheme/releases">View releases</a></li>
+          <li><strong>Check the host and start Scheme.</strong>
+            <pre><code>chmod +x bin/scheme bin/scheme-doctor
+bin/scheme-doctor &amp;&amp; bin/scheme</code></pre>
+          </li>
+          <li><strong>Open your first Shell.</strong> Visit the address the launcher prints on that host. Scheme 2.0.0 opens on Now. Choose Terminal, then Open first Shell. <a href="https://github.com/buffbeefalo/scheme/blob/main/INSTALL-REMOTE.md">Connect a second device privately</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot">
+    <span>Scheme <span class="foot-detail">/ MIT licence</span></span>
+    <nav aria-label="Project links">
+      <a href="https://github.com/buffbeefalo/scheme">Repository</a>
+      <a href="https://github.com/buffbeefalo/scheme/issues">Issues</a>
+      <a href="https://github.com/buffbeefalo/scheme/discussions">Discussions</a>
+    </nav>
+  </div></footer>
+</body>
+</html>

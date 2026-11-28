@@ -1,0 +1,15 @@
+/* Light follows the near edge; the row keeps the layout chosen by its view. */
+.scene-plate {
+  border-block:1px solid var(--rule);
+  border-image:linear-gradient(100deg,var(--rule),var(--edge) 70%,var(--rim)) 1;
+  background:linear-gradient(105deg,var(--page),color-mix(in srgb,var(--rim) 9%,var(--page)) 75%,color-mix(in srgb,var(--rim) 15%,var(--page)));
+}
+.scene-row { min-height:44px; padding:8px 12px; border-bottom:1px solid var(--rule); color:var(--ink); }
+.scene-row:last-child { border-bottom:0; }
+.scene-row:is(:hover,:focus-within,.lit),[data-scene-row].lit,.orbit-index-item.lit {
+  background:color-mix(in srgb,var(--rim) 12%,var(--page));
+}
+.scene-caption { position:relative; display:flex; justify-content:space-between; align-items:center; gap:12px;
+  font:500 13px/1.4 var(--sans); color:var(--secondary); }
+.scene-caption button { min-height:44px; padding-inline:9px; border:0; background:transparent; color:var(--ink); cursor:pointer; }
+.scene-caption button:hover { text-decoration:underline; }

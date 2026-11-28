@@ -1,0 +1,20 @@
+@import url('./marks.css');
+@import url('./plates.css');
+
+.scene-ribbon,.scene-arc { position:relative; height:clamp(132px,13vw,198px); }
+.scene-ribbon,.scene-arc { overflow:visible; contain:layout; }
+.scene-ribbon,.scene-arc,.scene-ribbon:not([data-lit]),.scene-arc:not([data-lit]) {
+  background:radial-gradient(ellipse 79% 100% at 7% 130%,color-mix(in srgb,var(--rim) 17%,var(--page)),transparent 94%),
+    linear-gradient(0deg,color-mix(in srgb,var(--rim) 5%,var(--page)),var(--page) 76%);
+}
+.scene-ribbon::after,.scene-arc::after { height:1px;background:linear-gradient(90deg,var(--page),var(--edge) 45%,var(--page)); }
+.scene-ribbon .solar-tracks path,.scene-arc .solar-tracks path { fill:none;stroke-width:1;opacity:.75; }
+.scene-arc { height:clamp(164px,17vw,246px); }
+.scene-arc .orbit-body::before { width:6px;height:6px; }
+.scene-ribbon .orbit-body[data-state="working"]::before,.scene-arc .orbit-body[data-state="online"]::before {
+  box-shadow:0 0 7px color-mix(in srgb,var(--air) 53%,transparent);
+}
+@media(max-width:600px) {
+  .scene-ribbon { height:112px; }
+  .scene-arc { height:148px; }
+}

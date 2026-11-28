@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /scheme/
+Sitemap: https://buffbeefalo.github.io/scheme/sitemap.xml

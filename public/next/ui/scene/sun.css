@@ -1,0 +1,71 @@
+@import url('./marks.css');
+
+.solar-sun { position:absolute; }
+.solar-corona { width:164%;height:164%;position:absolute;inset:-32%;opacity:.96; }
+.solar-disc,.solar-cover,.solar-surface { position:absolute;inset:0;width:100%;height:100%;border-radius:50%; }
+.solar-disc { overflow:hidden; isolation:isolate;background:radial-gradient(circle at 48% 42%,#fff1bc,#ffca79 43%,#ee8d51 79%,#ffcb79 94%,#ffedbb);box-shadow:0 0 25px #ffa54a88; }
+.solar-surface { transform:rotate(-12deg) scale(1.004); }
+.solar-sun[data-far="true"] .solar-surface { transform:rotate(83deg) scale(1.004); }
+.solar-sun[data-far="true"] .solar-corona { rotate:36deg; }
+.solar-cover { opacity:0;background:radial-gradient(circle at 34% 21%,#47405e,#252145 63%,#161431 91%,#80718d 98%); }
+[data-theme="light"] .solar-cover { background:radial-gradient(circle at 34% 21%,#c8b9ca,#b2a3b6 63%,#766b81 93%,#d4bdc6); }
+.solar-sun[data-state="covered"] .solar-cover { opacity:1; }
+.solar-sun[data-state="covered"] .solar-corona { opacity:0; }
+.solar-sun[data-state="covered"] .solar-disc { box-shadow:none; }
+.solar-disc::after { content:'';position:absolute;inset:0;background:var(--flare);mix-blend-mode:multiply;opacity:0; }
+.solar-sun[data-state="hot"] .solar-disc::after { opacity:.63; }
+.solar-label { pointer-events:auto;position:absolute;display:grid;gap:3px;padding:3px 10px 4px 12px;line-height:1.18;color:var(--ink);text-decoration:none;
+  border-left:1px solid var(--rim);isolation:isolate;max-width:24vw; }
+.solar-label::before { content:'';position:absolute;z-index:-1;inset:-15px -17px; background:radial-gradient(ellipse farthest-side,rgba(22,17,44,.93) 34%,rgba(26,19,47,.66) 65%,transparent); }
+[data-theme="light"] .solar-label::before { background:radial-gradient(ellipse farthest-side,#f2dfd7 37%,#efd7cbb8 66%,transparent); }
+.solar-label[data-far="true"] { border:0;padding-left:3px; }
+.sun-name { font:600 14px/1.2 var(--sans);letter-spacing:-.025em; }
+.sun-reading { font:450 38px/1.07 var(--sans);letter-spacing:-.07em; }
+.solar-label[data-far="true"] .sun-reading { font-size:24px; }
+.sun-facts { font-size:12px;color:var(--ink); }
+.sun-leader { stroke:var(--rim);opacity:.7; }
+@media (max-width:600px) {
+  .solar-label { padding:2px 5px;max-width:36vw;gap:2px; }
+  .sun-name { font-size:12px; }
+  .sun-reading { font-size:23px; }
+  .solar-label[data-far="true"] .sun-reading { font-size:19px; }
+  .sun-facts { font-size:12px; }
+  .solar-label[data-state="measured"] .sun-facts,.solar-label[data-state="hot"] .sun-facts { display:none; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.calm) .solar-sky:not(.asleep) .solar-sun[data-moving="true"] .solar-corona { animation:coronal-life var(--spin-time,64s) ease-in-out infinite alternate; }
+  html:not(.calm) .solar-sky .solar-disc::after,html:not(.calm) .solar-cover { transition:opacity .48s ease-in-out; }
+  html:not(.calm) .solar-sky .solar-sun { animation:solar-ignite .73s ease-out both; }
+  @keyframes solar-ignite { from { opacity:.3; } }
+  @keyframes coronal-life { from { transform:rotate(-.7deg) scale(1); } to { transform:rotate(1.1deg) scale(1.015); } }
+}
+.solar-sun { pointer-events:auto;border-radius:50%; }
+.solar-corona { pointer-events:none; }
+.sun-line { display:flex;gap:8px;align-items:center; }
+.sun-reading small { font-size:max(12px,.49em);letter-spacing:-.03em; }
+.sun-history:empty { display:none; }
+.sun-history { width:64px; }
+.sun-history .trace-plot { height:22px; }
+.sun-history .trace-plot polyline { stroke:var(--rim);stroke-width:1px; }
+.solar-label[data-far="true"] .sun-history { width:37px; }
+@media(pointer:coarse) {
+  .solar-label { min-width:44px;min-height:44px; }
+}
+@media(max-width:600px) {
+  .sun-history,.solar-label[data-far="true"] .sun-history { width:25px; }
+  .sun-history .trace-plot { height:12px; }
+}
+.solar-label .sun-facts { display:flex;gap:6px;flex-wrap:wrap; }
+.sun-facts span+span { border-left:1px solid var(--edge);padding-left:6px; }
+.solar-sun[data-state="hot"] { transform:scale(1.045); }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.calm) .solar-sun { transition: transform .55s ease; }
+}
+@media(max-width:600px) {
+  .solar-label[data-state="measured"] .sun-facts,.solar-label[data-state="hot"] .sun-facts { display:none; }
+}
+.solar-label.lit { outline:1px solid var(--rim); }
+@media (max-width:904px) and (pointer:coarse) {
+  .solar-label { z-index:3; }
+  .solar-label::before { pointer-events:none; }
+}

@@ -1,0 +1,48 @@
+.solar-sky { position: absolute; z-index: 0; top: 0; left: 0; width: 100%; height: max(910px,100svh); overflow: clip; pointer-events: none; contain: layout paint; isolation: isolate;
+  background: radial-gradient(ellipse farthest-side at 98% 2%,#762f44 0%,#43203f 40%,transparent 79%),linear-gradient(137deg,#111336,#17133b 59%,var(--page)); }
+.solar-sky:not([data-lit="true"]) { background: linear-gradient(140deg,#141235,var(--page)); }
+[data-theme="light"] .solar-sky { background: radial-gradient(ellipse farthest-side at 98% 2%,#ffdfab 0%,#f6caa9 36%,transparent 82%),linear-gradient(138deg,#e4ddea,#ebdfea 60%,#f7e2db); }
+[data-theme="light"] .solar-sky:not([data-lit="true"]) { background: linear-gradient(138deg,var(--dawn),#eee0e6); }
+.solar-sky::after { content:'';position:absolute;inset:auto 0 0;height:65px;background:linear-gradient(0deg,var(--page),transparent);pointer-events:none; }
+.solar-stars,.solar-tracks,.solar-threads,.solar-objects,.solar-surfaces { position:absolute;inset:0;width:100%;height:100%;overflow:visible; }
+.solar-stars { transform: translate(var(--parallax-x,0),var(--parallax-y,0)); }
+.solar-tracks ellipse,.solar-threads path { fill:none; stroke-width:.8; }
+.solar-tracks .session-track { stroke:var(--rim);opacity:.31; }
+.solar-tracks .service-track,.solar-tracks .free-track { stroke:var(--accent);opacity:.32; }
+.solar-tracks .free-track { stroke-dasharray: 2 4; }
+.solar-threads [data-thread] path { stroke:var(--rim);opacity:.65; }
+.solar-threads [data-thread] circle { fill:var(--rim); }
+.solar-threads [data-thread].lit path { stroke-width:1.85;opacity:1; }
+.orbit-body { position:absolute;width:20px;height:20px;min-width:0!important;min-height:0!important;transform:translate(-50%,-50%);color:var(--accent);display:grid;place-items:center;text-decoration:none;pointer-events:auto; }
+.orbit-body::before { content:'';background:currentColor;border:1px solid currentColor;width:4.8px;height:4.8px;border-radius:50%; }
+.orbit-body[data-orbit-kind="service"]::before { border-radius:0;transform:rotate(45deg); }
+.orbit-body:is([data-state="idle"],[data-state="offline"],[data-state="unread"])::before { background:var(--page); }
+.orbit-body.named { color:var(--failure); }
+.orbit-body.named::before { width:7px;height:7px;background:var(--paper);box-shadow:0 0 0 3px #ff735d89,0 0 4px 6px #ffab7480,0 0 9px 8px #ff9a6540; }
+.orbit-body:focus-visible,.orbit-body.lit { z-index:2;outline:1px solid var(--rim);border-radius:50%; }
+.orbit-body .body-name { pointer-events:none;position:absolute;left:calc(50% + 9px);top:50%;transform:translateY(-50%);font:560 12px/1.35 var(--sans);color:var(--ink);background:var(--surface);padding:2px 5px;box-shadow:inset 1px 0 var(--edge);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;visibility:hidden; }
+.orbit-body.label-left .body-name { left:auto;right:calc(50% + 9px); }
+.orbit-body:is(.named,.lit,:focus-visible) .body-name { visibility:visible; }
+.orbit-body.named .body-name { color:var(--light-ink); }
+.orbit-body[data-state="failed"] .body-name { color:var(--failure); }
+.orbit-inventory { display:grid; }
+.orbit-inventory h3 { margin-top:12px; }
+.orbit-index-item { padding:9px 0;border-bottom:1px solid var(--rule);color:var(--ink); }
+@media (max-width:600px) {
+  .solar-sky { height:max(815px,100svh); }
+  .orbit-body .body-name { font-size:12px;max-width:142px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.calm) .solar-tracks { animation:orbital-arrival 1.05s ease-out both; }
+  html:not(.calm) .solar-sky.asleep *,html:not(.calm) .solar-sky.asleep { animation-play-state:paused!important; }
+  @keyframes orbital-arrival { from { opacity:.28;translate:0 4px; } }
+}
+@media(pointer:coarse) {
+  .orbit-body { width:44px;height:44px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .solar-sky:not(.still):not(.asleep) .orbit-body:is([data-state="working"],[data-state="online"]):not(.named)::before { animation:orbit-travel 13s var(--phase,0s) ease-in-out infinite alternate; }
+  .solar-sky:not(.still):not(.asleep) .orbit-body.named::before { animation:flare-breathe 2.2s var(--phase,0s) ease-in-out infinite alternate; }
+  @keyframes orbit-travel { from { translate:-2px 0; } to { translate:3px 1px; } }
+  @keyframes flare-breathe { from { scale:.92; } to { scale:1.13; } }
+}

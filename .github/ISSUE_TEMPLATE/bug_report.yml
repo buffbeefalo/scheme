@@ -1,0 +1,55 @@
+name: Report a problem
+description: Tell us where Scheme stopped doing what you expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove private paths, names, addresses, tokens and session content. If the problem could give someone access to a machine or its data, [report it privately](https://github.com/buffbeefalo/scheme/security/advisories/new).
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Describe the first thing that went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone repeat it?
+      description: Start with the page you opened. Use made-up names in your steps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Scheme version
+      description: Use the release number or enter Unknown.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Host system
+      description: The operating system on the computer running Scheme.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      description: The browser you used to open Scheme.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: Optional. Remove private paths, names, addresses, tokens, session names and notes before pasting.
+      render: text

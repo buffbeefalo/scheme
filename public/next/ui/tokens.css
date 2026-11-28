@@ -1,0 +1,58 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Instrument Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
+  --t1: .75rem; --t2: .875rem; --t3: 1rem; --t4: 1.25rem;
+  --t5: 1.5rem; --t6: 2rem; --t7: 2.625rem; --t8: 3.5rem;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --square: 0; --corner: 4px; --round: 999px;
+  --target: 44px;
+
+  /* The terminal is a work surface with its own fixed pairings. */
+  --terminal: #111915;
+  --terminal-ink: #e4e9db;
+  --terminal-quiet: #abbba9;
+  --terminal-prompt: #a7d6ba;
+  --terminal-rule: #607363;
+  --scrim: rgb(8 17 12 / .58);
+}
+:root {
+  --night: #100f35; --paper: #fff3dd; --gold: #ffbf70;
+  --flare: #ff735d; --air: #b3cfff; --dawn: #ebdcea;
+  --turn: 360ms; --respond: 85ms;
+}
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --page: #ebdcea; --surface: #f6eaf0; --inset: #e5d2df;
+  --ink: #221a35; --secondary: #51435e; --rule: #c3acca; --edge: #806e8b;
+  --accent: #3d446f; --attention: #80362a; --failure: #902e25; --focus: #253f6b;
+  --work: #405779; --wait: #8e432d; --idle: #655969; --finish: #414d75;
+  --rim: #8b5747; --light-ink: #6b4027;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #100f35; --surface: #201b40; --inset: #2c2449;
+  --ink: #fff3dd; --secondary: #c4c2dc; --rule: #4b405b; --edge: #9a869c;
+  --accent: #b3cfff; --attention: #ffa68b; --failure: #ff947e; --focus: #ffcf93;
+  --work: #b3cfff; --wait: #ff9f84; --idle: #b1abc5; --finish: #dfd6f1;
+  --rim: #ffbf70; --light-ink: #ffcf96;
+}

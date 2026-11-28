@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "entry": "site/sample/index.html",
+  "local": [
+    "index.html",
+    "fixture-adapter.js",
+    "files.json"
+  ],
+  "shared": {
+    "public/next/core/format.js": "next/core/format.js",
+    "public/next/ui/components.css": "next/ui/components.css",
+    "public/next/ui/components.js": "next/ui/components.js",
+    "public/next/ui/fonts/IBMPlexMono-Regular.woff2": "next/ui/fonts/IBMPlexMono-Regular.woff2",
+    "public/next/ui/fonts/OFL.txt": "next/ui/fonts/OFL.txt",
+    "public/next/ui/fonts/instrument-sans.woff2": "next/ui/fonts/instrument-sans.woff2",
+    "public/next/ui/fonts/instrument-serif.woff2": "next/ui/fonts/instrument-serif.woff2",
+    "public/next/ui/house.svg": "next/ui/house.svg",
+    "public/next/ui/reading.js": "next/ui/reading.js",
+    "public/next/ui/scene/band.css": "next/ui/scene/band.css",
+    "public/next/ui/scene/band.js": "next/ui/scene/band.js",
+    "public/next/ui/scene/caption.js": "next/ui/scene/caption.js",
+    "public/next/ui/scene/machines.js": "next/ui/scene/machines.js",
+    "public/next/ui/scene/marks.css": "next/ui/scene/marks.css",
+    "public/next/ui/scene/marks.js": "next/ui/scene/marks.js",
+    "public/next/ui/scene/plates.css": "next/ui/scene/plates.css",
+    "public/next/ui/scene/readings.js": "next/ui/scene/readings.js",
+    "public/next/ui/scene/ribbon.js": "next/ui/scene/ribbon.js",
+    "public/next/ui/scene/software.js": "next/ui/scene/software.js",
+    "public/next/ui/scene/sun.css": "next/ui/scene/sun.css",
+    "public/next/ui/scene/sun.js": "next/ui/scene/sun.js",
+    "public/next/ui/scene/traffic.js": "next/ui/scene/traffic.js",
+    "public/next/ui/source-rows.js": "next/ui/source-rows.js",
+    "public/next/ui/terminal-overview.js": "next/ui/terminal-overview.js",
+    "public/next/ui/tokens.css": "next/ui/tokens.css",
+    "public/next/views/terminal/page.css": "next/views/terminal/page.css",
+    "public/next/views/terminal/parts.js": "next/views/terminal/parts.js",
+    "public/next/views.js": "next/views.js",
+    "public/next/public.css": "next/public.css",
+    "public/next/ui/scene/orbit.js": "next/ui/scene/orbit.js",
+    "public/next/ui/traces.js": "next/ui/traces.js"
+  }
+}

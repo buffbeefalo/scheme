@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "repository": "buffbeefalo/scheme",
+  "releaseTag": "v1.1.0",
+  "reviewed": true,
+  "assets": [
+    {
+      "path": "media/scheme-product.mp4",
+      "source": "release",
+      "sha256": "bf5167990033f219b76883900d46faed59cb39c93c3fc3e87bec31d1b83564fd",
+      "bytes": 4225333
+    },
+    {
+      "path": "media/scheme-setup.mp4",
+      "source": "release",
+      "sha256": "b7ee916b5de00c41f316e22d71e13589f3dcec48b6e4a0544f80b01145ea603b",
+      "bytes": 18104776
+    },
+    {
+      "path": "captions/scheme-product.vtt",
+      "source": "repository",
+      "sha256": "daa56ab5aebfc155338e6c311f42369792993c2bff61dbd478354c4c35677e8f",
+      "bytes": 2424
+    },
+    {
+      "path": "captions/scheme-setup.vtt",
+      "source": "repository",
+      "sha256": "3d1bd9d59eed94b7272c11e0d1395c98883e054f904150c19dc9c2d3e1660f85",
+      "bytes": 13438
+    },
+    {
+      "path": "transcripts/product-transcript.md",
+      "source": "repository",
+      "sha256": "adda781a041bb3f3431a70984104577276c013a48b868464916a9d7bbd238186",
+      "bytes": 1925
+    },
+    {
+      "path": "transcripts/setup-transcript.md",
+      "source": "repository",
+      "sha256": "070584d1b533d91b4bf8aa451fc9fcaab6e8122d52264b4fd5ddde0cda9eced1",
+      "bytes": 9025
+    },
+    {
+      "path": "media/scheme-capabilities.mp4",
+      "source": "release",
+      "sha256": "4ccc03933d47e3776d6bc483287a2cdcd065d5d621a9f26c4ed8aa624ddecbf7",
+      "bytes": 11896013
+    },
+    {
+      "path": "captions/scheme-capabilities.vtt",
+      "source": "repository",
+      "sha256": "73893022213c14204ba0e15d1e44195b1ded22ddd1624ba8c4a69bf05385506d",
+      "bytes": 5391
+    },
+    {
+      "path": "transcripts/capabilities-transcript.md",
+      "source": "repository",
+      "sha256": "fd3dc7e235faf0230751b1f212c211b330810da4787dbd49e863bc84162dd040",
+      "bytes": 4318
+    }
+  ],
+  "films": [
+    {
+      "id": "product",
+      "durationSeconds": 88.0,
+      "width": 1920,
+      "height": 1080,
+      "chapters": [
+        {
+          "time": 0.0,
+          "title": "Your work has a home."
+        },
+        {
+          "time": 8.342,
+          "title": "One working computer."
+        },
+        {
+          "time": 18.559,
+          "title": "Start with a simple hello."
+        },
+        {
+          "time": 27.093,
+          "title": "A place for each thread."
+        },
+        {
+          "time": 37.653,
+          "title": "Find your way back."
+        },
+        {
+          "time": 48.062,
+          "title": "Close the screen."
+        },
+        {
+          "time": 59.433,
+          "title": "Make room to think."
+        },
+        {
+          "time": 68.717,
+          "title": "Keep the host awake."
+        },
+        {
+          "time": 80.109,
+          "title": "Scheme"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "durationSeconds": 504.208333,
+      "width": 1920,
+      "height": 1080,
+      "chapters": [
+        {
+          "time": 0.0,
+          "title": "Set up Scheme"
+        },
+        {
+          "time": 31.158,
+          "title": "Choose the working computer"
+        },
+        {
+          "time": 60.057,
+          "title": "Install the small prerequisites"
+        },
+        {
+          "time": 95.042,
+          "title": "Check Node.js"
+        },
+        {
+          "time": 131.837,
+          "title": "Download and extract Scheme"
+        },
+        {
+          "time": 166.585,
+          "title": "Run the setup check"
+        },
+        {
+          "time": 201.761,
+          "title": "Start the dashboard"
+        },
+        {
+          "time": 237.487,
+          "title": "Open your first terminal"
+        },
+        {
+          "time": 273.515,
+          "title": "Connect a second desktop"
+        },
+        {
+          "time": 313.489,
+          "title": "Use a phone or tablet"
+        },
+        {
+          "time": 352.689,
+          "title": "Add the tools you use"
+        },
+        {
+          "time": 394.346,
+          "title": "Let Scheme start automatically"
+        },
+        {
+          "time": 429.517,
+          "title": "Know what survives"
+        },
+        {
+          "time": 466.758,
+          "title": "Your first session is ready"
+        }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "durationSeconds": 265.083333,
+      "width": 1920,
+      "height": 1080,
+      "chapters": [
+        {
+          "time": 0,
+          "title": "Leave the screen. Keep the work."
+        },
+        {
+          "time": 14.0,
+          "title": "One computer. Your whole workspace."
+        },
+        {
+          "time": 31.0,
+          "title": "Give every task its own place."
+        },
+        {
+          "time": 52.0,
+          "title": "Find the thread again."
+        },
+        {
+          "time": 69.0,
+          "title": "Bring the tools you choose."
+        },
+        {
+          "time": 93.0,
+          "title": "See what the tools report."
+        },
+        {
+          "time": 111.0,
+          "title": "Put a visual reference beside the work."
+        },
+        {
+          "time": 127.0,
+          "title": "Make room to concentrate."
+        },
+        {
+          "time": 140.083333,
+          "title": "Reach it through your private connection."
+        },
+        {
+          "time": 163.083333,
+          "title": "Keep the host working."
+        },
+        {
+          "time": 189.083333,
+          "title": "Read comfortably on a smaller screen."
+        },
+        {
+          "time": 211.083333,
+          "title": "Think first. Send when you are ready."
+        },
+        {
+          "time": 236.083333,
+          "title": "Keep the useful controls within reach."
+        },
+        {
+          "time": 248.083333,
+          "title": "Your computer. Your tools. Any screen."
+        }
+      ]
+    }
+  ]
+}
